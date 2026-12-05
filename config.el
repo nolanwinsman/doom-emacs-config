@@ -4,6 +4,9 @@
 ;; sync' after modifying this file!
 
 
+(load! "keybinds.el")
+
+
 ;; Some functionality uses this to identify you, e.g. GPG configuration, email
 ;; clients, file templates and snippets. It is optional.
 ;; (setq user-full-name "John Doe"
@@ -76,3 +79,20 @@
 ;;
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
+(add-to-list 'initial-frame-alist '(fullscreen . maximized))
+
+;; Finds mu executable
+(let* ((mu-bin (executable-find "mu"))
+       (mu4e-dir (when mu-bin
+                   (expand-file-name "../share/emacs/site-lisp/mu4e"
+                                     (file-name-directory mu-bin)))))
+  (when (and mu4e-dir (file-directory-p mu4e-dir))
+    (add-to-list 'load-path mu4e-dir)))
+
+;; Markdown
+(after! markdown-mode
+  (setq markdown-command "grip --export -"))
+
+;; Dired Hide Mode
+(after! dirvish
+  (setq dirvish-hide-details t))
